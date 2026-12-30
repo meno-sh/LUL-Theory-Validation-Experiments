@@ -70,18 +70,18 @@ class Assistant:
 
 
 def main_jobs(chosen_pairs: Iterable[pairs.Pair] = pairs.PAIRS) -> list[Job]:
-    """All sets of training rewards for each pair, with 25 starts (Figures 3, 4 and 7)."""
+    """All sets of training rewards for each pair, with 25 starts (Figures 2, 3 and 6)."""
     objectives = simulation.OBJECTIVES.values()
     return [Job(p, w, s) for p in chosen_pairs for w in objectives for s in range(STARTS)]
 
 
 def mixed_learners_jobs() -> list[Job]:
-    """One assistant for the learners of all rules (Figure 3(d) and (e))."""
+    """One assistant for the learners of all rules (Figure 2(d) and (e))."""
     return main_jobs(pairs.Pair(e, pairs.ALL_RULES) for e in (pairs.WALK, pairs.CARDS))
 
 
 def weights_jobs() -> list[Job]:
-    """Different weights of the training rewards, with the sum three (Figure 5)."""
+    """Different weights of the training rewards, with the sum three (Figure 4)."""
     n = WEIGHT_STEPS
     weights = [(3 * i / n, 3 * j / n, 3 * (n - i - j) / n, 0) for i in range(n + 1) for j in range(n + 1 - i)]
     return [Job(p, w, s) for p in pairs.PAIRS for w in weights for s in range(GROUP_SIZE)]
@@ -98,12 +98,12 @@ def _sweep_jobs(sweep: Callable[[pairs.Pair], tuple[str, Sequence[float]]]) -> l
 
 
 def parameters_jobs() -> list[Job]:
-    """One varied parameter for each environment (Figure 8)."""
+    """One varied parameter for each environment (Figure 7)."""
     return _sweep_jobs(lambda pair: SWEEPS[pair.environment])
 
 
 def inverse_temperature_jobs() -> list[Job]:
-    """Different inverse temperatures (Figure 9)."""
+    """Different inverse temperatures (Figure 8)."""
     return _sweep_jobs(lambda pair: ("beta", BETAS))
 
 

@@ -1,4 +1,4 @@
-"""Figure 3: mean learning gap of the 13 pairs, and its distribution over the learners."""
+"""Figure 2: mean learning gap of the 13 pairs, and its distribution over the learners."""
 
 from __future__ import annotations
 

@@ -17,22 +17,22 @@ export OPENBLAS_NUM_THREADS=1   # the code uses one process for each core
 
 ```bash
 python -m lul_experiments.summary    # numbers in the text of the paper
-python -m lul_experiments.figures    # Figures 3 to 9, written to figures/
+python -m lul_experiments.figures    # Figures 2 to 8, written to figures/
 pytest                               # checks the simulator, the data, and the numbers
 ```
 
 | Figure | File in `figures/` | Code | Data |
 |---|---|---|---|
-| 2 | `environments.pdf` | `figures/environments.tex` | none |
-| 3 | `learning-gap.pdf` | `figures/learning_gap.py` | `training/main.csv`, `training/mixed_learners.csv`, `evaluation.npz` |
-| 4 | `gap-by-round.pdf` | `figures/gap_by_round.py` | `evaluation.npz` |
-| 5 | `reward-weights.pdf` | `figures/reward_weights.py` | `training/weights.csv` |
-| 6 | `learned-model.pdf` | `figures/learned_model.py` | `learned_model/` |
-| 7 | `evidence-distance.pdf` | `figures/evidence_distance.py` | `training/main.csv` |
-| 8 | `environment-parameters.pdf` | `figures/sweeps.py` | `training/parameters.csv` |
-| 9 | `inverse-temperature.pdf` | `figures/sweeps.py` | `training/inverse_temperature.csv` |
+| 1 | `environments.pdf` | `figures/environments.tex` | none |
+| 2 | `learning-gap.pdf` | `figures/learning_gap.py` | `training/main.csv`, `training/mixed_learners.csv`, `evaluation.npz` |
+| 3 | `gap-by-round.pdf` | `figures/gap_by_round.py` | `evaluation.npz` |
+| 4 | `reward-weights.pdf` | `figures/reward_weights.py` | `training/weights.csv` |
+| 5 | `learned-model.pdf` | `figures/learned_model.py` | `learned_model/` |
+| 6 | `evidence-distance.pdf` | `figures/evidence_distance.py` | `training/main.csv` |
+| 7 | `environment-parameters.pdf` | `figures/sweeps.py` | `training/parameters.csv` |
+| 8 | `inverse-temperature.pdf` | `figures/sweeps.py` | `training/inverse_temperature.csv` |
 
-The Python files are in `lul_experiments/`, and the data files are in `data/`. Figures 5, 6, 8 and 9 also use the learning gap of the copy policy in `evaluation.npz`. This repository does not contain the code for Figure 1.
+The Python files are in `lul_experiments/`, and the data files are in `data/`. Figures 4, 5, 7 and 8 also use the learning gap of the copy policy in `evaluation.npz`.
 
 ## New training runs
 

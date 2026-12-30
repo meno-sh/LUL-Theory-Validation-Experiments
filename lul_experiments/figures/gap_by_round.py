@@ -1,4 +1,4 @@
-"""Figure 4: learning gap in each round, relative to the late gap of the copy policy."""
+"""Figure 3: learning gap in each round, relative to the late gap of the copy policy."""
 
 from __future__ import annotations
 

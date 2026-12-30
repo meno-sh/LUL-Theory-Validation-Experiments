@@ -1,4 +1,4 @@
-"""Figure 7: distance to the next evidence in single rollouts."""
+"""Figure 6: distance to the next evidence in single rollouts."""
 
 from __future__ import annotations
 
