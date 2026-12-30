@@ -97,7 +97,7 @@ def weights() -> dict[str, float]:
 
 
 def sweeps() -> dict[str, float]:
-    """Largest gap with all three rewards in Figures 8 and 9."""
+    """Largest gap with all three rewards in Figures 7 and 8."""
     gaps = [
         study.select(group)[0].gap
         for name in ("parameters", "inverse_temperature")

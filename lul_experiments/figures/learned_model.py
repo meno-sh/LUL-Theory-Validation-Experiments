@@ -1,4 +1,4 @@
-"""Figure 6: training with a network in the place of the learner."""
+"""Figure 5: training with a network in the place of the learner."""
 
 from __future__ import annotations
 

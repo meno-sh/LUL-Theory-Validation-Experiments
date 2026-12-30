@@ -1,4 +1,4 @@
-"""Fits the networks and trains the assistants of the learned-model study (Figure 6).
+"""Fits the networks and trains the assistants of the learned-model study (Figure 5).
 
 Usage: python -m lul_experiments.learned_model_study networks assistants --workers 16
 """

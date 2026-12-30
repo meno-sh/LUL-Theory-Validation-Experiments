@@ -1,4 +1,4 @@
-"""Figures 8 and 9: learning gap for different parameters and inverse temperatures."""
+"""Figures 7 and 8: learning gap for different parameters and inverse temperatures."""
 
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def _draw(
 
 
 def draw_parameters() -> None:
-    """Draws Figure 8."""
+    """Draws Figure 7."""
     copy_gaps = evaluation.load()["copy_gap_by_parameter"]
 
     def values(pair: pairs.Pair) -> Sequence[float]:
@@ -110,7 +110,7 @@ def draw_parameters() -> None:
 
 
 def draw_inverse_temperature() -> None:
-    """Draws Figure 9."""
+    """Draws Figure 8."""
     copy_gaps = evaluation.load()["copy_gap_by_beta"]
 
     def set_ticks(panel: Axes, pair: pairs.Pair) -> None:

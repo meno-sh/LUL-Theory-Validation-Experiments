@@ -1,4 +1,4 @@
-"""Figure 5: learning gap for different weights of the three training rewards."""
+"""Figure 4: learning gap for different weights of the three training rewards."""
 
 from __future__ import annotations
 
