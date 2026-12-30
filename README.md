@@ -1,6 +1,6 @@
 # LUL-Theory-Validation-Experiments
 
-Code and data for Section 7.3 and Appendix E of the paper "Learning to Uplift a Human Learner" ([LUL-Theory-Paper](https://github.com/meno-sh/LUL-Theory-Paper)).
+Code and data for Section 7.3 and Appendix E of the paper "Learning to Uplift a Human Learner".
 
 The experiments train a small assistant with the three training rewards of the paper. They then measure the learning gap, which is the utility lost because of the wrong beliefs of the learner. There are four environments and 13 pairs of an environment and a learner.
 
