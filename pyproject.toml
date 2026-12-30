@@ -1,0 +1,25 @@
+[project]
+name = "lul-experiments"
+version = "0.1.0"
+description = "Experiments of the paper 'Learning to Uplift a Human Learner'"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "cma>=3.3", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lul_experiments", "lul_experiments.figures"]
+
+[tool.setuptools.package-data]
+lul_experiments = ["simulator/*.c", "simulator/*.h"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "D1"]
