@@ -18,6 +18,7 @@ export OPENBLAS_NUM_THREADS=1   # the code uses one process for each core
 ```bash
 python -m lul_experiments.summary    # numbers in the text of the paper
 python -m lul_experiments.figures    # Figures 2 to 8, written to figures/
+python -m lul_experiments.figures.jmlr    # Figures 2 to 5 of the JMLR version, with larger text
 pytest                               # checks the simulator, the data, and the numbers
 ```
 
@@ -31,6 +32,8 @@ pytest                               # checks the simulator, the data, and the n
 | 6 | `evidence-distance.pdf` | `figures/evidence_distance.py` | `training/main.csv` |
 | 7 | `environment-parameters.pdf` | `figures/sweeps.py` | `training/parameters.csv` |
 | 8 | `inverse-temperature.pdf` | `figures/sweeps.py` | `training/inverse_temperature.csv` |
+
+The files `*-jmlr.*` in `figures/` are the figures of the JMLR version. `figures/environments-jmlr.tex` is the source of its Figure 1.
 
 The Python files are in `lul_experiments/`, and the data files are in `data/`. Figures 4, 5, 7 and 8 also use the learning gap of the copy policy in `evaluation.npz`.
 

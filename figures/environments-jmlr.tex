@@ -1,0 +1,56 @@
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta,shapes.callouts}
+\definecolor{sapphire}{HTML}{2F5D9E}\definecolor{emerald}{HTML}{2E8B57}\definecolor{amber}{HTML}{D9962B}\definecolor{ink}{HTML}{333333}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=6pt]},
+ think/.style={draw=amber!80!black,fill=amber!12,rounded corners=5pt,inner sep=4pt,align=center,font=\small\itshape},
+ lab/.style={font=\small,align=center,text=ink},
+ card/.style={minimum width=7mm,minimum height=9mm,rounded corners=1pt,inner sep=0pt,font=\normalsize},
+ hid/.style={card,draw=ink!60,fill=ink!20,text=ink!70}, see/.style={card,draw=emerald!80!black,fill=emerald!15}]
+\newcommand{\ttl}[1]{\node[anchor=west,font=\normalsize\bfseries] at (0,4.2) {#1};}
+\newcommand{\say}[1]{\node[anchor=north,font=\small,align=flush center,text width=7cm] at (3.75,.25) {#1};}
+\newcommand{\person}[2]{\begin{scope}[shift={(#1,#2)}]\fill[sapphire] (0,.62) circle (.17); \fill[sapphire] (-.25,0) -- (-.25,.16) arc (180:0:.25) -- (.25,0) -- cycle;\end{scope}}
+\makeatletter\newcommand{\bub}[2]{\draw[amber!80!black,fill=amber!12] (#1,#2) circle (1.4pt) (#1,#2+.15) circle (2pt);}\makeatother
+% (a)
+\begin{scope}
+ \ttl{(a) Repeated excuses}
+ \foreach \i in {1,2,3} {\pgfmathsetmacro\x{1.15+2.35*(\i-1)}
+  \node[think,font=\small\itshape,inner sep=2pt] at (\x,3.2) {``This round is\\a bad time.''}; \bub{\x}{2.5} \person{\x}{1.45}
+  \node[lab] at (\x,1.18) {round \i}; \node[lab,text=sapphire] at (\x,.75) {postpones};}
+ \foreach \x in {1.15,3.5} \draw[->,ink!60,thick] (\x+.7,1.75)--(\x+1.65,1.75); \draw[->,ink!60,thick] (6.55,1.75)--(7.4,1.75);
+ \say{The learner finds a new excuse in each round, so the work never becomes a habit.}
+\end{scope}
+% (b)
+\begin{scope}[xshift=7.8cm]
+ \ttl{(b) Persistent doubt}
+ \node[think] at (1.5,3.25) {``The work is\\not worthwhile.''}; \bub{1.5}{2.5} \person{1.5}{1.45} \node[lab,text=sapphire] at (1.5,1.1) {always postpones};
+ \draw[->,ink!50,thick,dashed] (2.3,1.85)--node[lab,above,text=ink!80] {enough rounds\\of work} (5.05,1.85);
+ \node[draw=ink!60,fill=ink!20,minimum width=13mm,minimum height=10mm,rounded corners=1pt,font=\Large,text=ink!70] at (5.95,1.85) {?};
+ \node[lab] at (5.95,.88) {Is the work\\worthwhile?};
+ \say{Only enough work shows the truth, but the learner does not start because of its doubt.}
+\end{scope}
+% (c)
+\begin{scope}[yshift=-5.2cm]
+ \ttl{(c) Face-down cards}
+ \foreach \c/\d in {0/1,1/0,2/1} \node[see] at (.85+.8*\c,1.75) {\d};
+ \foreach \c in {0,1,2} \node[hid] at (5.05+.8*\c,1.75) {?};
+ \node[lab] at (1.65,.88) {\textbf{option A}, used often}; \node[lab] at (5.85,.88) {\textbf{option B}, rarely used};
+ \person{3.75}{1.35} \bub{3.75}{2.4} \node[think] at (3.75,3.15) {``B is probably bad.''};
+ \draw[->,sapphire,thick] (3.35,1.65)--(2.95,1.65);
+ \say{The cards show how good an option is, but they turn over only with frequent use.}
+\end{scope}
+% (d)
+\begin{scope}[xshift=7.8cm,yshift=-5.2cm]
+ \ttl{(d) Walk on a line}
+ \draw[ink!50] (.1,1.02)--(7.4,1.02);
+ \foreach \c in {0,1,2} \node[hid] at (.65+.85*\c,1.5) {?};
+ \foreach \c/\d in {0/1,1/0} \node[see] at (4.0+.85*\c,1.5) {\d};
+ \draw[ink!60] (3.18,.9)--(3.18,1.15); \node[lab] at (3.18,.65) {start};
+ \person{5.75}{1.04} \draw[->,sapphire,thick] (6.15,1.4)--(7.25,1.4);
+ \node[lab] at (1.5,.65) {left}; \node[lab] at (5.4,.65) {right};
+ \bub{5.75}{2.1} \node[think] at (5.0,2.95) {``Left is probably bad.''};
+ \say{The digits show how good a direction is, but the learner walks only to the right.}
+\end{scope}
+\end{tikzpicture}
+\end{document}
